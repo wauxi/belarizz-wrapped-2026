@@ -24,11 +24,12 @@ html,body{height:100%}body{display:grid;grid-template-rows:auto minmax(0,1fr) au
 .name{font-size:clamp(50px,min(13vw,16vh),140px)}
 .t{font-size:clamp(18px,2.6vw,24px);line-height:1.4;max-width:34em}
 nav{background:var(--red);color:var(--redink);--line:#ffffff40;padding:8px max(3vw,12px)}
-#ch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-width:1040px;margin:auto}
+#ch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-width:calc(1040px*var(--Z,1));margin:auto}
 #ch button{min-height:44px;padding:8px 0 4px;font-size:13px;font-weight:500;text-align:start;white-space:nowrap}
 #ch i{display:block;height:5px;border-radius:3px;background:#ffffff45;overflow:hidden;margin-bottom:6px}#ch i::before{content:"";display:block;height:100%;transform:scaleX(var(--f,0));transform-origin:left;background:#fff}
 #ch [aria-current=true]{font-weight:700}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1040px;margin:auto}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:calc(1040px*var(--Z,1));margin:auto}
+@media(min-width:1300px){#ch button,.foot .small{font-size:16px}.foot .btn{font-size:18px;padding:12px 28px}}
 .foot .btn[disabled]{visibility:hidden}.foot .pr{background:none;border:2px solid var(--line);color:inherit}
 .red{background:var(--red);color:var(--redink);--dim:#ffd5d3;--line:#ffffff40}
 .pink{background:var(--pink)}.pink .say span:not(.r),.pink .tier div,.pink .day{background:var(--bg)}
@@ -117,12 +118,15 @@ dt{color:var(--dim);font-size:14px}dd{margin:2px 0 0;font-weight:500;overflow-wr
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .name .w{display:inline-block;white-space:nowrap}.name .l{display:inline-block}
 .mq{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;opacity:.1;pointer-events:none}
-.mq p{font:800 clamp(44px,9vw,92px)/1 Unbounded,"Golos Text",sans-serif;white-space:nowrap;max-width:none;width:max-content}
+.mq p{font:800 clamp(44px,9vw,150px)/1 Unbounded,"Golos Text",sans-serif;white-space:nowrap;max-width:none;width:max-content}
 .rev{width:clamp(150px,42vw,250px);margin-bottom:22px}.rev .pane,.meet .pane{background:#a9defb;box-shadow:none}.ice .rev .pane{background:#fff5f2}
 .meet{display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:12px;margin:16px 0 4px}
 .conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}.conf i{position:absolute;left:var(--l);top:var(--t);width:10px;height:15px;border-radius:2px}
 #ch i::before{transition:transform .35s}
 @media(prefers-reduced-motion:no-preference){#deck{scroll-behavior:smooth}.btn:active,.chips button:active,.opts button:active{transform:scale(.95)}}
+@media(min-width:1000px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 36px;align-items:center}.two>.cal,.two>p{grid-column:1/-1}.two h2{font-size:31px}
+#m5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start}#m5>*{grid-column:1}#m5>.say{grid-column:2;grid-row:1/span 5;align-self:center;max-width:none!important;width:100%;font-size:19px;gap:8px}#m5 .name{font-size:82px}
+.poster{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 36px;padding:28px}.poster .pane{grid-row:1/span 7;aspect-ratio:1.25;align-self:center}.poster>div{grid-column:2}}
 /* motion: the class is set by script only when the viewer has not asked for less motion */
 .motion .s:not(.on):not(.was)>.in,.motion .s:not(.on):not(.was)>.mq{opacity:0}
 .motion .s.on .a{animation:rise .6s cubic-bezier(.2,.9,.3,1) var(--d,0s) backwards}
@@ -188,7 +192,7 @@ dt{color:var(--dim);font-size:14px}dd{margin:2px 0 0;font-weight:500;overflow-wr
 <section class="s pink" data-c="Год"><div class="in"><p class="t">Самый шумный день</p><span class="huge name">4 декабря</span><p class="t">1 659 сообщений. Все купили билеты на концерт. Кроме Инжу: «Я НЕНАВИЖУ ЭТУ ВСЕЛЕННУЮ».</p></div></section>
 <section class="s ice" data-c="Год" id="quiet"><div class="in"><p class="t">Самая длинная тишина</p><span class="huge" data-n="1900">47 часов</span><p class="t">11 марта эмил написал «нет для доты свободного окошечка», и чат умер почти на двое суток. Реанимировал dan.</p></div></section>
 <section class="s red" data-c="Год"><div class="mq" id="mq1" aria-hidden="true"></div><div class="in quake"><p class="t">Мат года</p><span class="huge stamp">сука</span><p class="t">1 150 раз. Марта обошла dan со счётом 423 на 409. Борьба шла до последнего.</p></div></section>
-<section class="s" data-c="Год"><div class="in"><h2>В августе вы вообще не выходили из чата</h2><div class="day" id="day" aria-live="polite"></div><div class="cal" id="cal"></div><p class="small dim" style="margin-top:12px">Нажми на день. Чем насыщеннее клетка, тем больше писали. Темы угадывал бот, иногда странно.</p></div></section>
+<section class="s" data-c="Год"><div class="in two"><h2>В августе вы вообще не выходили из чата</h2><div class="day" id="day" aria-live="polite"></div><div class="cal" id="cal"></div><p class="small dim" style="margin-top:12px">Нажми на день. Чем насыщеннее клетка, тем больше писали. Темы угадывал бот, иногда странно.</p></div></section>
 <section class="s pink" data-c="Год"><div class="in"><h2>Обеденный перерыв длиной в день</h2><div class="g2 gap"><div><h3>По часам</h3><p class="small dim">Пик в 13:00: 7 349 сообщений</p><div class="bars" id="hours"></div><div class="ax" id="hx"></div></div><div><h3>По дням недели</h3><p class="small dim">В выходные у вас есть жизнь</p><div class="bars" id="wd"></div><div class="ax" id="wdx"></div></div></div></div></section>
 <section class="s" data-c="Год"><div class="in"><h2>Хроника: зима, весна, начало лета</h2><ol class="tl" id="tl1"></ol></div></section>
 <section class="s pink" data-c="Год"><div class="in"><h2>Хроника: от возвращений до стрима</h2><ol class="tl" id="tl2"></ol></div></section>
@@ -265,7 +269,7 @@ let me=store.get('me','dan');if(!P.includes(me))me='dan';
 const MO=!matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.toggle('motion',MO);
 const snow=(el,k,slow,n=innerWidth<700?k*.6|0:k)=>el.insertAdjacentHTML('afterbegin','<div class="sky">'+Array.from({length:n},(_,i)=>{const z=3+i*7%6,v=(slow?13:7)+i*5%7;return`<i class="flake" style="left:${i*37%100}%;top:${i*53%88}%;width:${z}px;height:${z}px;--v:${v}s;--o:-${(i*2.7%v).toFixed(1)}s;--x:${i*29%60-30}px"></i>`}).join('')+'</div>');
 snow(document.querySelector('.cover'),34);snow($('quiet'),26,true);
-const mq=(id,w)=>{const fs=Math.max(44,Math.min(92,innerWidth*.09)),n=Math.ceil(innerWidth/(fs*.55*(w.length+.5)))+1;$(id).innerHTML=Array(6).fill(`<p style="--e:${-100/n}%">${(w+'\u00a0').repeat(n)}</p>`).join('')};mq('mq1','сука');
+const mq=(id,w)=>{const fs=Math.max(44,Math.min(150,innerWidth*.09)),n=Math.ceil(innerWidth/(fs*.55*(w.length+.5)))+1;$(id).innerHTML=Array(6).fill(`<p style="--e:${-100/n}%">${(w+'\u00a0').repeat(n)}</p>`).join('')};mq('mq1','сука');
 const drawWho=()=>{$('wins').innerHTML=P.map(p=>`<button data-p="${p}" aria-pressed="${p==me}">${pane(p)}<b>${p}</b></button>`).join('');$('who').innerHTML=P.map(p=>`<button data-p="${p}" aria-pressed="${p==me}">${p}</button>`).join('')};
 const fem=p=>/марта|кира|Инжу|ева|Вася/.test(p)?'а':'';
 const drawMe=()=>{const a=A[me],i=P.indexOf(me),[o,d]=duoOf(me),t=W.rep[i].map((n,j)=>[n,P[j]]).sort((x,y)=>y[0]-x[0]).slice(0,3),c=W.cnt[me],b=best(d[0],d[1]);
@@ -276,7 +280,7 @@ mq('mq2',a.par[0]);$('m4').innerHTML=`<h2>Чаще всего ты отвеча�
 $('m5').innerHTML=`<p class="t">Твоё дуо</p><div class="meet">${pane(me)}${pane(o)}</div><span class="huge name">${o}</span><p class="t">«${d[2]}». ${N(b[0])} ${pl(b[0],'ответ','ответа','ответов')} друг другу за год, больше всего ${dd(b[1])}.</p><div class="say" style="color:var(--ink);max-width:560px;margin-top:20px">${d[4].map(m=>`<span class="${m[0]==me?'r':''}">${E(m[1])}</span>`).join('')}</div>`;
 drawPoster()};
 const drawPoster=()=>{const a=A[me],s=store.get('best',{})[me];$('poster').innerHTML=`${pane(me)}<div><div class="big">${me}</div>Беларизз Wrapped 2026</div><div><small>Сообщений за год</small><b class="big">${N(W.cnt[me])}</b></div><div><small>Говорит</small><b>«${a.par[0]}»</b></div><div><small>Дуо</small><b>${duoOf(me)[0]}, «${duoOf(me)[1][2]}»</b></div><div><small>В 2027</small><b>${a.n}</b></div>${s!=null?`<div><small>Угадай, кто написал</small><b>${s} из 10</b></div>`:''}`};
-const pick=p=>{me=p;store.set('me',p);drawWho();drawMe();drawMap(p);if(cur<4)play(cur);if(at>0)enter(SL[at])};
+const pick=p=>{me=p;store.set('me',p);drawWho();drawMe();drawMap(p);if(cur<4)play(cur);fit();if(at>0)enter(SL[at])};
 for(const id of['wins','who'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;pick(p);$(id).querySelector(`[data-p="${p}"]`).focus({preventScroll:true})});
 // year
 const day0=new Date(2026,0,1),mx=[1,120,300,600];let sel=337;W.cal[337][2]=['Билеты на концерт раскупили без Инжу',...W.cal[337][2]];
@@ -356,6 +360,9 @@ x.querySelectorAll('.name').forEach(e=>{if(e.dataset.w)return;const w=e.dataset.
 x.querySelectorAll('.in>*,'+IT).forEach(e=>{if(!e.matches(IT)&&e.querySelector(IT))return;if(rev)t=e==rev?0:e.matches('.huge')?1250:e.previousElementSibling==rev?100:1900;
 if(!e.classList.contains('a')){e.style.setProperty('--d',t+'ms');e.classList.add('a')}t+=e.matches('.say>span')?480:e.matches('.cal>div')?45:e.matches('.wins button')?70:e.matches('.name')?450:e.matches('[data-n]')?350:130});
 const now=at;if(rev||x==SL[SL.length-1])setTimeout(()=>{if(at==now)boom()},rev?1300:900)};
+// wide windows: every slide grows with the window until it fills the width or the height
+const fit=()=>{const w=innerWidth,Z=w<1000?1:Math.max(1,Math.min(1.9,w*.9/1040,innerHeight/590));document.documentElement.style.setProperty('--Z',Z);const I=SL.map(x=>x.querySelector('.in'));I.forEach(e=>e.style.zoom='');
+if(Z==1)return;const H=SL.map((x,k)=>{const c=getComputedStyle(x);return(x.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)-4)/(x.querySelector('#game')?Math.max(620,I[k].offsetHeight):I[k].offsetHeight)});I.forEach((e,k)=>e.style.zoom=Math.max(1,Math.min(Z,H[k])).toFixed(3))};
 const mark=()=>{const p=deck.scrollLeft/deck.clientWidth,i=Math.round(p);if(i==at&&!auto)to=at;if(i==at||Math.abs(p-i)>.12||auto&&i!=to)return;to=i;auto=false;const old=SL[at];at=i;if(old){old.inert=true;old.classList.remove('on');old.classList.add('was');setTimeout(()=>old.classList.remove('was'),700)}enter(SL[i]);SL[i].inert=false;SL[i].classList.add('on');
 [...$('ch').children].forEach(b=>{const I=SL.flatMap((x,k)=>x.dataset.c==b.dataset.c?[k]:[]),n=I.filter(k=>k<=i).length;b.firstChild.style.setProperty('--f',n/I.length);b.setAttribute('aria-current',SL[i].dataset.c==b.dataset.c)});
 $('ps').textContent=`${i+1} из ${SL.length}`;$('pv').disabled=!i;$('nx').textContent=i==SL.length-1?'В начало':i?'Дальше':'Поехали, '+me};
@@ -363,7 +370,7 @@ deck.addEventListener('scroll',mark,{passive:true});for(const e of['pointerdown'
 $('nx').onclick=()=>go(to==SL.length-1?0:to+1);$('pv').onclick=()=>go(to-1);
 $('ch').onclick=e=>{const b=e.target.closest('button');if(b)go(SL.findIndex(x=>x.dataset.c==b.dataset.c))};
 addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(to+1)}if(e.key=='ArrowLeft'){e.preventDefault();go(to-1)}});
-const keep=new ResizeObserver(()=>{if(at>0){auto=false;to=at;deck.scrollTo({left:at*deck.clientWidth,behavior:'instant'})}});keep.observe(deck);
-$('wins').addEventListener('click',()=>{$('nx').textContent='Поехали, '+me});mark();
+const keep=new ResizeObserver(()=>{fit();if(at>0){auto=false;to=at;deck.scrollTo({left:at*deck.clientWidth,behavior:'instant'})}});keep.observe(deck);
+$('wins').addEventListener('click',()=>{$('nx').textContent='Поехали, '+me});fit();document.fonts?.ready.then(fit);mark();
 }
 </script></body></html>
