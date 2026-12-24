@@ -26,7 +26,7 @@ html,body{height:100%}body{display:grid;grid-template-rows:auto minmax(0,1fr) au
 nav{background:var(--red);color:var(--redink);--line:#ffffff40;padding:8px max(3vw,12px)}
 #ch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-width:1040px;margin:auto}
 #ch button{min-height:44px;padding:8px 0 4px;font-size:13px;font-weight:500;text-align:start;white-space:nowrap}
-#ch i{display:block;height:5px;border-radius:3px;background:#ffffff45;overflow:hidden;margin-bottom:6px}#ch i::before{content:"";display:block;height:100%;width:var(--f,0%);background:#fff}
+#ch i{display:block;height:5px;border-radius:3px;background:#ffffff45;overflow:hidden;margin-bottom:6px}#ch i::before{content:"";display:block;height:100%;transform:scaleX(var(--f,0));transform-origin:left;background:#fff}
 #ch [aria-current=true]{font-weight:700}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1040px;margin:auto}
 .foot .btn[disabled]{visibility:hidden}.foot .pr{background:none;border:2px solid var(--line);color:inherit}
@@ -121,58 +121,59 @@ dt{color:var(--dim);font-size:14px}dd{margin:2px 0 0;font-weight:500;overflow-wr
 .rev{width:clamp(150px,42vw,250px);margin-bottom:22px}.rev .pane,.meet .pane{background:#a9defb;box-shadow:none}.ice .rev .pane{background:#fff5f2}
 .meet{display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:12px;margin:16px 0 4px}
 .conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}.conf i{position:absolute;left:var(--l);top:var(--t);width:10px;height:15px;border-radius:2px}
-#ch i::before{transition:width .35s}
+#ch i::before{transition:transform .35s}
 @media(prefers-reduced-motion:no-preference){#deck{scroll-behavior:smooth}.btn:active,.chips button:active,.opts button:active{transform:scale(.95)}}
 /* motion: the class is set by script only when the viewer has not asked for less motion */
 .motion .s:not(.on):not(.was)>.in,.motion .s:not(.on):not(.was)>.mq{opacity:0}
-.motion .s.on .a{animation:rise .6s cubic-bezier(.2,.9,.3,1) var(--d,0s) both}
+.motion .s.on .a{animation:rise .6s cubic-bezier(.2,.9,.3,1) var(--d,0s) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
 .motion .s.on .huge.a,.motion .s.on .rev.a,.motion .s.on .meet.a{animation:none}
-.motion .s.on .huge[data-n]{animation:rise .5s var(--d,0s) both}
-.motion .s.on .name .l{animation:pop .55s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + var(--n)*55ms) both}
+.motion .s.on .huge[data-n]{animation:rise .5s var(--d,0s) backwards}
+.motion .s.on .name .l{animation:pop .55s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + var(--n)*55ms) backwards}
 @keyframes pop{from{opacity:0;transform:translateY(.5em) scale(.3) rotate(-14deg)}}
-.motion .s.on .stamp{transform-origin:20% 60%;animation:stamp .5s cubic-bezier(.3,1.3,.5,1) .5s both}
+.motion .s.on .stamp{transform-origin:20% 60%;animation:stamp .5s cubic-bezier(.3,1.3,.5,1) .5s backwards}
 @keyframes stamp{from{opacity:0;transform:scale(3.2) rotate(-12deg)}}
 .motion .s.on .quake{animation:quake .4s .85s}
 @keyframes quake{20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}
-.motion .s.on .mq p{animation:slide 26s linear infinite}.motion .s.on .mq p:nth-child(even){animation-direction:reverse}
-@keyframes slide{to{transform:translateX(-50%)}}
+.motion .s.on .mq p{animation:slide 5s linear infinite}.motion .s.on .mq p:nth-child(even){animation-direction:reverse}
+@keyframes slide{to{transform:translateX(var(--e))}}
 /* snow, house */
 .motion .s.on .flake{top:-14px!important;animation:fall var(--v) linear var(--o) infinite}
 @keyframes fall{to{transform:translate(var(--x),104vh)}}
-.motion .s.on .house{animation:house .9s cubic-bezier(.2,1.2,.4,1) both}
+.motion .s.on .house{animation:house .9s cubic-bezier(.2,1.2,.4,1) backwards}
 @keyframes house{from{transform:translateY(60%)}}
 .motion .s.on .wins .a{animation:none}
-.motion .s.on .wins .a .pane{animation:lit 1.1s calc(.7s + var(--d,0s)) both}
-@keyframes lit{0%{background:#6d1c35}25%,60%{background:#a9defb}}
+.pane::before{content:"";position:absolute;inset:0;opacity:0;background:#a9defb}.rev .pane::before{background:#3a0b1c}
+.motion .s.on .wins .a .pane::before{animation:lit 1.1s calc(.7s + var(--d,0s))}
+@keyframes lit{25%,60%{opacity:1}}
 .motion .s.on .wins [aria-pressed=true] svg{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-7%) rotate(3deg)}}
 /* charts */
-.motion .s.on .bars i{transform-origin:bottom;animation:growy .7s cubic-bezier(.2,.9,.3,1) calc(.3s + var(--n)*28ms) both}
+.motion .s.on .bars i{transform-origin:bottom;animation:growy .7s cubic-bezier(.2,.9,.3,1) calc(.3s + var(--n)*28ms) backwards}
 @keyframes growy{from{transform:scaleY(0)}}
-.motion .s.on .me3 i{transform-origin:left;animation:growx .9s cubic-bezier(.2,.9,.3,1) calc(var(--d,0s) + .15s) both}
+.motion .s.on .me3 i{transform-origin:left;animation:growx .9s cubic-bezier(.2,.9,.3,1) calc(var(--d,0s) + .15s) backwards}
 @keyframes growx{from{transform:scaleX(0)}}
-.motion .s.on #map line{stroke-dasharray:1 1;animation:draw .9s ease-out calc(.2s + var(--n,0)*70ms) both}
+.motion .s.on #map .hl{stroke-dasharray:1 1;animation:draw .9s ease-out calc(.2s + var(--n,0)*70ms) backwards}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 /* people */
-.motion .s.on .say .a{transform-origin:0 100%;animation:bub .4s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both}.motion .s.on .say .r{transform-origin:100% 100%}
+.motion .s.on .say .a{transform-origin:0 100%;animation:bub .4s cubic-bezier(.3,1.5,.5,1) var(--d,0s) backwards}.motion .s.on .say .r{transform-origin:100% 100%}
 @keyframes bub{from{opacity:0;transform:scale(.4)}}
 .motion .s.on .tier .a{animation-name:side}@keyframes side{from{opacity:0;transform:translateX(-60px)}}
-.motion .s.on .rev .pane{animation:light .35s 1.1s both}@keyframes light{from{background:#3a0b1c}}
-.motion .s.on .rev svg{animation:peek .55s cubic-bezier(.3,1.6,.5,1) 1.15s both,bob 2.4s ease-in-out 1.9s infinite}
+.motion .s.on .rev .pane::before{animation:light .35s 1.1s backwards}@keyframes light{from{opacity:1}}
+.motion .s.on .rev svg{animation:peek .55s cubic-bezier(.3,1.6,.5,1) 1.15s backwards,bob 2.4s ease-in-out 1.9s infinite}
 @keyframes peek{from{opacity:0;transform:translateY(70%)}}
-.motion .s.on .meet .pane{animation:fromL .7s cubic-bezier(.2,1.3,.4,1) .15s both}.motion .s.on .meet .pane:last-child{animation-name:fromR}
+.motion .s.on .meet .pane{animation:fromL .7s cubic-bezier(.2,1.3,.4,1) .15s backwards}.motion .s.on .meet .pane:last-child{animation-name:fromR}
 @keyframes fromL{from{transform:translateX(-110vw) rotate(-10deg)}}@keyframes fromR{from{transform:translateX(110vw) rotate(10deg)}}
 .motion .s.on .meet svg{animation:bob 2.2s ease-in-out 1s infinite}.motion .s.on .meet .pane:last-child svg{animation-delay:1.5s}
-.motion .s.on .poster.a{animation:drop .8s cubic-bezier(.3,1.4,.5,1) .2s both}@keyframes drop{from{opacity:0;transform:translateY(-70%) rotate(-9deg)}}
+.motion .s.on .poster.a{animation:drop .8s cubic-bezier(.3,1.4,.5,1) .2s backwards}@keyframes drop{from{opacity:0;transform:translateY(-70%) rotate(-9deg)}}
 .motion .conf i{animation:conf var(--v) cubic-bezier(.15,.7,.4,1) both}
 @keyframes conf{0%{transform:scale(0)}35%{transform:translate(var(--x),var(--y)) rotate(var(--r))}78%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x)*1.25),calc(var(--y) + 60vh)) rotate(calc(var(--r)*3))}}
 /* games */
-.motion .game .msg{animation:rise .35s both}.motion .opts button{animation:rise .3s both}
+.motion .game .msg{animation:rise .35s backwards}.motion .opts button{animation:rise .3s backwards}
 .motion .opts .ok{animation:yes .4s}@keyframes yes{40%{transform:scale(1.06)}}.motion .opts .no{animation:quake .4s}
-.motion .pulls div{animation:flip .5s calc(var(--n)*110ms) both}@keyframes flip{from{opacity:0;transform:rotate(-8deg) scale(.4)}}
-.motion .pulls .s5{animation:flip .5s calc(var(--n)*110ms) both,yes .7s calc(var(--n)*110ms + .6s) 4}
-.motion .log>div:first-child p{animation:rise .4s calc(var(--n,12)*110ms) both}
+.motion .pulls div{animation:flip .5s calc(var(--n)*110ms) backwards}@keyframes flip{from{opacity:0;transform:rotate(-8deg) scale(.4)}}
+.motion .pulls .s5{animation:flip .5s calc(var(--n)*110ms) backwards,yes .7s calc(var(--n)*110ms + .6s) 4}
+.motion .log>div:first-child p{animation:rise .4s calc(var(--n,12)*110ms) backwards}
 </style></head><body>
 <nav aria-label="Главы"><div id="ch"></div></nav>
 <main id="deck" tabindex="-1">
@@ -259,9 +260,9 @@ const rank=[...P].sort((a,b)=>W.cnt[b]-W.cnt[a]);
 let me=store.get('me','dan');if(!P.includes(me))me='dan';
 // hero
 const MO=!matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.toggle('motion',MO);
-const snow=(el,n,slow)=>el.insertAdjacentHTML('afterbegin','<div class="sky">'+Array.from({length:n},(_,i)=>{const z=3+i*7%6,v=(slow?13:7)+i*5%7;return`<i class="flake" style="left:${i*37%100}%;top:${i*53%88}%;width:${z}px;height:${z}px;--v:${v}s;--o:-${(i*2.7%v).toFixed(1)}s;--x:${i*29%60-30}px"></i>`}).join('')+'</div>');
+const snow=(el,k,slow,n=innerWidth<700?k*.6|0:k)=>el.insertAdjacentHTML('afterbegin','<div class="sky">'+Array.from({length:n},(_,i)=>{const z=3+i*7%6,v=(slow?13:7)+i*5%7;return`<i class="flake" style="left:${i*37%100}%;top:${i*53%88}%;width:${z}px;height:${z}px;--v:${v}s;--o:-${(i*2.7%v).toFixed(1)}s;--x:${i*29%60-30}px"></i>`}).join('')+'</div>');
 snow(document.querySelector('.cover'),34);snow($('quiet'),26,true);
-const mq=(id,w)=>{const t=(w+' ').repeat(Math.ceil(56/(w.length+1)));$(id).innerHTML=Array(7).fill(`<p>${t}${t}</p>`).join('')};mq('mq1','сука');
+const mq=(id,w)=>{const fs=Math.max(44,Math.min(92,innerWidth*.09)),n=Math.ceil(innerWidth/(fs*.55*(w.length+.5)))+1;$(id).innerHTML=Array(6).fill(`<p style="--e:${-100/n}%">${(w+'\u00a0').repeat(n)}</p>`).join('')};mq('mq1','сука');
 const drawWho=()=>{$('wins').innerHTML=P.map(p=>`<button data-p="${p}" aria-pressed="${p==me}">${pane(p)}<b>${p}</b></button>`).join('');$('who').innerHTML=P.map(p=>`<button data-p="${p}" aria-pressed="${p==me}">${p}</button>`).join('')};
 const fem=p=>/марта|кира|Инжу|ева|Вася/.test(p)?'а':'';
 const drawMe=()=>{const a=A[me],i=P.indexOf(me),[o,d]=duoOf(me),t=W.rep[i].map((n,j)=>[n,P[j]]).sort((x,y)=>y[0]-x[0]).slice(0,3),c=W.cnt[me],b=best(d[0],d[1]);
@@ -286,7 +287,7 @@ const TL=[['1 января','Год начинается с «осд вышло,
 $('sea').innerHTML=[['Зима: Изнанка и овервотч','Финал ОСД обсуждали дольше, чем он шёл. В феврале лучший месяц у овера и цивилизации.'],['Весна: доту вернули','Март начался с вопроса эмила, может ли он вернуться в доту. К апрелю вернулись все.'],['Лето: футбол и возвращения','Чемпионат мира, Серик, глеб, сашок. В августе дота упоминалась 163 раза, рекорд года.'],['Осень: сердце ангела и вал','Валорант ожил в октябре, дедлок жил в сентябре, а по вечерам был сериал и аутласт.']].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
 // duos + map
 $('duos').innerHTML=DU.map(d=>{const b=best(d[0],d[1]);return`<div><b>${d[0]} + ${d[1]}</b>«${d[2]}», ${N(b[0])} ${pl(b[0],'ответ','ответа','ответов')}. <span class="dim">${d[3]}</span></div>`}).join('');
-function drawMap(f){const c=P.map((p,i)=>{const a=i/12*6.2832-1.5708;return[280+190*Math.cos(a),240+190*Math.sin(a),a]});let h='',ln=0;P.forEach((a,i)=>P.forEach((b,j)=>{if(j<=i)return;const n=W.rep[i][j]+W.rep[j][i];if(n<20&&a!=f&&b!=f||!n)return;const on=a==f||b==f;h+=`<line pathLength="1" style="--n:${on?ln++:0}" x1="${c[i][0]}" y1="${c[i][1]}" x2="${c[j][0]}" y2="${c[j][1]}" stroke-width="${Math.max(1,Math.sqrt(n)/2.4)}" opacity="${on?.85:.13}"><title>${a} и ${b}: ${n}</title></line>`}));
+function drawMap(f){const c=P.map((p,i)=>{const a=i/12*6.2832-1.5708;return[280+190*Math.cos(a),240+190*Math.sin(a),a]});let h='',ln=0;P.forEach((a,i)=>P.forEach((b,j)=>{if(j<=i)return;const n=W.rep[i][j]+W.rep[j][i];if(n<20&&a!=f&&b!=f||!n)return;const on=a==f||b==f;h+=`<line ${on?`class="hl" pathLength="1" style="--n:${ln++}"`:''} x1="${c[i][0]}" y1="${c[i][1]}" x2="${c[j][0]}" y2="${c[j][1]}" stroke-width="${Math.max(1,Math.sqrt(n)/2.4)}" opacity="${on?.85:.13}"><title>${a} и ${b}: ${n}</title></line>`}));
 P.forEach((p,i)=>{const[x,y,a]=c[i],cx=Math.cos(a);h+=`<g data-p="${p}"><circle cx="${x}" cy="${y}" r="${p==f?11:8}" fill="var(--${p==f?'ink':'h3'})" stroke="var(--bg)" stroke-width="2"/><text x="${x+cx*18}" y="${y+Math.sin(a)*20+5}" text-anchor="${cx>.2?'start':cx<-.2?'end':'middle'}" font-weight="${p==f?700:500}">${p}</text></g>`});
 $('map').innerHTML=h;const i=P.indexOf(f),t=P.map((p,j)=>[W.rep[i][j]+W.rep[j][i],p]).sort((x,y)=>y[0]-x[0]);$('maptext').textContent=`${f}: крепче всего связь с ${({dan:'dan',марта:'мартой',сашок:'сашком',кира:'кирой',эмил:'эмилом',Инжу:'Инжу',лайти:'лайти',ева:'евой',Вася:'Васей',Серик:'Сериком',глеб:'глебом',горгай:'горгаем'})[t[0][1]]}, ${N(t[0][0])} ${pl(t[0][0],'ответ','ответа','ответов')} в обе стороны. Нажми на другое имя.`}
 $('map').addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(g)drawMap(g.dataset.p)});
@@ -339,24 +340,25 @@ drawWho();drawDay();drawMe();drawMap(me);play(0);
 // stories
 const deck=$('deck'),SL=[...deck.querySelectorAll('.s')],CH=[...new Set(SL.map(x=>x.dataset.c))].filter(x=>x!='Начало');let at=-1;
 $('ch').innerHTML=CH.map(c=>`<button data-c="${c}"><i></i>${c}</button>`).join('');
-const go=i=>{i=Math.max(0,Math.min(SL.length-1,i));SL[i].inert=false;deck.scrollTo({left:i*deck.clientWidth})};
+let to=0,auto=false;SL.forEach(x=>x.inert=true);
+const go=i=>{to=i=Math.max(0,Math.min(SL.length-1,i));auto=i!=at;deck.scrollTo({left:i*deck.clientWidth})};
 // what plays when a slide becomes the current one
 const IT='.tl li,.list>div,.tier>div,.sea>div,.me3>div,.cal>div,.wins button,.say>span';
-const boom=()=>{if(!MO)return;const x=SL[at];x.querySelector('.conf')?.remove();const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:46},(_,i)=>{const a=Math.random()*6.283,d=90+Math.random()*260;return`<i style="--l:${30+Math.random()*40}%;--t:42%;--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d-90|0}px;--r:${Math.random()*500-250|0}deg;--v:${(1.6+Math.random()*1.3).toFixed(2)}s;background:${['#d3203f','#a9defb','#fff5f2','#7d0c27','#f5a623'][i%5]}"></i>`}).join('');x.append(c);setTimeout(()=>c.remove(),3000)};
+const boom=()=>{if(!MO)return;const x=SL[at];x.querySelector('.conf')?.remove();const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:innerWidth<700?26:46},(_,i)=>{const a=Math.random()*6.283,d=90+Math.random()*260;return`<i style="--l:${30+Math.random()*40}%;--t:42%;--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d-90|0}px;--r:${Math.random()*500-250|0}deg;--v:${(1.6+Math.random()*1.3).toFixed(2)}s;background:${['#d3203f','#a9defb','#fff5f2','#7d0c27','#f5a623'][i%5]}"></i>`}).join('');x.append(c);setTimeout(()=>c.remove(),3000)};
 const count=(el,x)=>{const full=el.dataset.f??=el.textContent,m=full.match(/^[\d\s\u00a0\u202f]*\d/)[0],n=+m.replace(/\D/g,''),T=+el.dataset.n,t0=performance.now();const f=t=>{if(SL[at]!=x||t-t0>=T||!el.isConnected){el.textContent=full;return}const k=1-(1-Math.max(0,t-t0)/T)**3;el.textContent=N(Math.round(n*k))+full.slice(m.length);requestAnimationFrame(f)};requestAnimationFrame(f)};
 const enter=x=>{if(!MO)return;const rev=x.querySelector('.rev');let t=0;
 x.querySelectorAll('.name').forEach(e=>{if(e.dataset.w)return;const w=e.dataset.w=e.textContent;let n=0;e.innerHTML=`<span class="sr">${E(w)}</span><span aria-hidden="true">${w.split(' ').map(q=>`<span class="w">${[...q].map(l=>`<span class="l" style="--n:${n++}">${E(l)}</span>`).join('')}</span>`).join(' ')}</span>`});
 x.querySelectorAll('.in>*,'+IT).forEach(e=>{if(!e.matches(IT)&&e.querySelector(IT))return;if(rev)t=e==rev?0:e.matches('.huge')?1250:e.previousElementSibling==rev?100:1900;
 if(!e.classList.contains('a')){e.style.setProperty('--d',t+'ms');e.classList.add('a')}t+=e.matches('.say>span')?480:e.matches('.cal>div')?45:e.matches('.wins button')?70:e.matches('.name')?450:e.matches('[data-n]')?350:130});
 x.querySelectorAll('[data-n]').forEach(e=>count(e,x));const now=at;if(rev||x==SL[SL.length-1])setTimeout(()=>{if(at==now)boom()},rev?1300:900)};
-const mark=()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i==at)return;const old=SL[at];at=i;if(old){old.classList.add('was');setTimeout(()=>old.classList.remove('was'),700)}enter(SL[i]);SL.forEach((x,k)=>{x.classList.toggle('on',k==i);x.inert=k!=i});
-[...$('ch').children].forEach(b=>{const I=SL.flatMap((x,k)=>x.dataset.c==b.dataset.c?[k]:[]),n=I.filter(k=>k<=i).length;b.firstChild.style.setProperty('--f',100*n/I.length+'%');b.setAttribute('aria-current',SL[i].dataset.c==b.dataset.c)});
+const mark=()=>{const p=deck.scrollLeft/deck.clientWidth,i=Math.round(p);if(i==at&&!auto)to=at;if(i==at||Math.abs(p-i)>.12||auto&&i!=to)return;to=i;auto=false;const old=SL[at];at=i;if(old){old.inert=true;old.classList.remove('on');old.classList.add('was');setTimeout(()=>old.classList.remove('was'),700)}enter(SL[i]);SL[i].inert=false;SL[i].classList.add('on');
+[...$('ch').children].forEach(b=>{const I=SL.flatMap((x,k)=>x.dataset.c==b.dataset.c?[k]:[]),n=I.filter(k=>k<=i).length;b.firstChild.style.setProperty('--f',n/I.length);b.setAttribute('aria-current',SL[i].dataset.c==b.dataset.c)});
 $('ps').textContent=`${i+1} из ${SL.length}`;$('pv').disabled=!i;$('nx').textContent=i==SL.length-1?'В начало':i?'Дальше':'Поехали, '+me};
-deck.addEventListener('scroll',mark,{passive:true});
-$('nx').onclick=()=>go(at==SL.length-1?0:at+1);$('pv').onclick=()=>go(at-1);
+deck.addEventListener('scroll',mark,{passive:true});for(const e of['pointerdown','touchstart','wheel'])deck.addEventListener(e,()=>{auto=false},{passive:true});
+$('nx').onclick=()=>go(to==SL.length-1?0:to+1);$('pv').onclick=()=>go(to-1);
 $('ch').onclick=e=>{const b=e.target.closest('button');if(b)go(SL.findIndex(x=>x.dataset.c==b.dataset.c))};
-addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(at+1)}if(e.key=='ArrowLeft'){e.preventDefault();go(at-1)}});
-const keep=new ResizeObserver(()=>{if(at>0)deck.scrollTo({left:at*deck.clientWidth,behavior:'instant'})});keep.observe(deck);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(to+1)}if(e.key=='ArrowLeft'){e.preventDefault();go(to-1)}});
+const keep=new ResizeObserver(()=>{if(at>0){auto=false;to=at;deck.scrollTo({left:at*deck.clientWidth,behavior:'instant'})}});keep.observe(deck);
 $('wins').addEventListener('click',()=>{$('nx').textContent='Поехали, '+me});mark();
 }
 </script></body></html>
