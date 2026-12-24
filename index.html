@@ -137,6 +137,9 @@ dt{color:var(--dim);font-size:14px}dd{margin:2px 0 0;font-weight:500;overflow-wr
 @keyframes quake{20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}
 .motion .s.on .mq p{animation:slide 5s linear infinite}.motion .s.on .mq p:nth-child(even){animation-direction:reverse}
 @keyframes slide{to{transform:translateX(var(--e))}}
+.num{display:inline-block;white-space:nowrap}.od{display:inline-block;position:relative}.od>b{visibility:hidden;font-weight:inherit}
+.od i{position:absolute;inset:0 -.04em;overflow:hidden;font-style:normal;text-align:center}.od i>span{display:block;transform:translateY(calc(var(--k)*-1em))}.od u{display:block;height:1em;line-height:1;text-decoration:none}
+.motion .s.on .od i>span{animation:roll var(--t) cubic-bezier(.2,.75,.25,1) var(--d,0s) backwards}@keyframes roll{from{transform:none}}
 /* snow, house */
 .motion .s.on .flake{top:-14px!important;animation:fall var(--v) linear var(--o) infinite}
 @keyframes fall{to{transform:translate(var(--x),104vh)}}
@@ -183,7 +186,7 @@ dt{color:var(--dim);font-size:14px}dd{margin:2px 0 0;font-weight:500;overflow-wr
 
 <section class="s" data-c="Год"><div class="in"><p class="t">В этом году вы написали</p><span class="huge" data-n="1100">81 743</span><p class="t">сообщения. Это 923 страницы книги, которую никто никогда не издаст.</p></div></section>
 <section class="s pink" data-c="Год"><div class="in"><p class="t">Самый шумный день</p><span class="huge name">4 декабря</span><p class="t">1 659 сообщений. Все купили билеты на концерт. Кроме Инжу: «Я НЕНАВИЖУ ЭТУ ВСЕЛЕННУЮ».</p></div></section>
-<section class="s ice" data-c="Год" id="quiet"><div class="in"><p class="t">Самая длинная тишина</p><span class="huge" data-n="2300">47 часов</span><p class="t">11 марта эмил написал «нет для доты свободного окошечка», и чат умер почти на двое суток. Реанимировал dan.</p></div></section>
+<section class="s ice" data-c="Год" id="quiet"><div class="in"><p class="t">Самая длинная тишина</p><span class="huge" data-n="1900">47 часов</span><p class="t">11 марта эмил написал «нет для доты свободного окошечка», и чат умер почти на двое суток. Реанимировал dan.</p></div></section>
 <section class="s red" data-c="Год"><div class="mq" id="mq1" aria-hidden="true"></div><div class="in quake"><p class="t">Мат года</p><span class="huge stamp">сука</span><p class="t">1 150 раз. Марта обошла dan со счётом 423 на 409. Борьба шла до последнего.</p></div></section>
 <section class="s" data-c="Год"><div class="in"><h2>В августе вы вообще не выходили из чата</h2><div class="day" id="day" aria-live="polite"></div><div class="cal" id="cal"></div><p class="small dim" style="margin-top:12px">Нажми на день. Чем насыщеннее клетка, тем больше писали. Темы угадывал бот, иногда странно.</p></div></section>
 <section class="s pink" data-c="Год"><div class="in"><h2>Обеденный перерыв длиной в день</h2><div class="g2 gap"><div><h3>По часам</h3><p class="small dim">Пик в 13:00: 7 349 сообщений</p><div class="bars" id="hours"></div><div class="ax" id="hx"></div></div><div><h3>По дням недели</h3><p class="small dim">В выходные у вас есть жизнь</p><div class="bars" id="wd"></div><div class="ax" id="wdx"></div></div></div></div></section>
@@ -345,12 +348,14 @@ const go=i=>{to=i=Math.max(0,Math.min(SL.length-1,i));auto=i!=at;deck.scrollTo({
 // what plays when a slide becomes the current one
 const IT='.tl li,.list>div,.tier>div,.sea>div,.me3>div,.cal>div,.wins button,.say>span';
 const boom=()=>{if(!MO)return;const x=SL[at];x.querySelector('.conf')?.remove();const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:innerWidth<700?26:46},(_,i)=>{const a=Math.random()*6.283,d=90+Math.random()*260;return`<i style="--l:${30+Math.random()*40}%;--t:42%;--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d-90|0}px;--r:${Math.random()*500-250|0}deg;--v:${(1.6+Math.random()*1.3).toFixed(2)}s;background:${['#d3203f','#a9defb','#fff5f2','#7d0c27','#f5a623'][i%5]}"></i>`}).join('');x.append(c);setTimeout(()=>c.remove(),3000)};
-const count=(el,x)=>{const full=el.dataset.f??=el.textContent,m=full.match(/^[\d\s\u00a0\u202f]*\d/)[0],n=+m.replace(/\D/g,''),T=+el.dataset.n,t0=performance.now();const f=t=>{if(SL[at]!=x||t-t0>=T||!el.isConnected){el.textContent=full;return}const k=1-(1-Math.max(0,t-t0)/T)**3;el.textContent=N(Math.round(n*k))+full.slice(m.length);requestAnimationFrame(f)};requestAnimationFrame(f)};
-const enter=x=>{if(!MO)return;const rev=x.querySelector('.rev');let t=0;
+// numbers roll like a mechanical counter: only transforms move, the width is final from the start
+const drum=el=>{if(el.dataset.f)return;const f=el.dataset.f=el.textContent,m=f.match(/^[\d\s\u00a0\u202f]*\d/)[0];let c=0;
+el.innerHTML=`<span class="sr">${E(f)}</span><span aria-hidden="true"><span class="num">${[...m].map(q=>{if(!/\d/.test(q))return'\u00a0';const k=+q+(c?10:0);return`<span class="od"><b>${q}</b><i><span style="--k:${k};--t:${+el.dataset.n+c++*140}ms">${Array.from({length:k+1},(_,z)=>`<u>${z%10}</u>`).join('')}</span></i></span>`}).join('')}</span>${E(f.slice(m.length))}</span>`};
+const enter=x=>{if(!MO)return;x.querySelectorAll('[data-n]').forEach(drum);const rev=x.querySelector('.rev');let t=0;
 x.querySelectorAll('.name').forEach(e=>{if(e.dataset.w)return;const w=e.dataset.w=e.textContent;let n=0;e.innerHTML=`<span class="sr">${E(w)}</span><span aria-hidden="true">${w.split(' ').map(q=>`<span class="w">${[...q].map(l=>`<span class="l" style="--n:${n++}">${E(l)}</span>`).join('')}</span>`).join(' ')}</span>`});
 x.querySelectorAll('.in>*,'+IT).forEach(e=>{if(!e.matches(IT)&&e.querySelector(IT))return;if(rev)t=e==rev?0:e.matches('.huge')?1250:e.previousElementSibling==rev?100:1900;
 if(!e.classList.contains('a')){e.style.setProperty('--d',t+'ms');e.classList.add('a')}t+=e.matches('.say>span')?480:e.matches('.cal>div')?45:e.matches('.wins button')?70:e.matches('.name')?450:e.matches('[data-n]')?350:130});
-x.querySelectorAll('[data-n]').forEach(e=>count(e,x));const now=at;if(rev||x==SL[SL.length-1])setTimeout(()=>{if(at==now)boom()},rev?1300:900)};
+const now=at;if(rev||x==SL[SL.length-1])setTimeout(()=>{if(at==now)boom()},rev?1300:900)};
 const mark=()=>{const p=deck.scrollLeft/deck.clientWidth,i=Math.round(p);if(i==at&&!auto)to=at;if(i==at||Math.abs(p-i)>.12||auto&&i!=to)return;to=i;auto=false;const old=SL[at];at=i;if(old){old.inert=true;old.classList.remove('on');old.classList.add('was');setTimeout(()=>old.classList.remove('was'),700)}enter(SL[i]);SL[i].inert=false;SL[i].classList.add('on');
 [...$('ch').children].forEach(b=>{const I=SL.flatMap((x,k)=>x.dataset.c==b.dataset.c?[k]:[]),n=I.filter(k=>k<=i).length;b.firstChild.style.setProperty('--f',n/I.length);b.setAttribute('aria-current',SL[i].dataset.c==b.dataset.c)});
 $('ps').textContent=`${i+1} из ${SL.length}`;$('pv').disabled=!i;$('nx').textContent=i==SL.length-1?'В начало':i?'Дальше':'Поехали, '+me};
